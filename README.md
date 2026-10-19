@@ -9,7 +9,7 @@
 <br/>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat&logo=opensourceinitiative&logoColor=white)](https://opensource.org/licenses/MIT)
-[![Solidity](https://img.shields.io/badge/Solidity-%5E0.8.20-363636?style=flat&logo=solidity&logoColor=white)](https://soliditylang.org)
+[![Solidity](https://img.shields.io/badge/Solidity-0.8.24-363636?style=flat&logo=solidity&logoColor=white)](https://soliditylang.org)
 [![Foundry](https://img.shields.io/badge/built%20with-Foundry-orange?style=flat&logo=ethereum&logoColor=white)](https://getfoundry.sh)
 [![Skills](https://img.shields.io/badge/10%20skills-blueviolet?style=flat&logo=bookstack&logoColor=white)](https://skills.sh/0xlayerghost/solidity-agent-kit)
 [![Agents](https://img.shields.io/badge/8%2B%20agents-informational?style=flat&logo=probot&logoColor=white)](#supported-agents)
@@ -228,9 +228,9 @@ AI Agent Workflow:
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| **Solidity** | `^0.8.20` | Smart contract language |
+| **Solidity** | `0.8.24` | Smart contract language |
 | **Foundry** | latest | Build, test, deploy (`forge`, `cast`, `anvil`) |
-| **OpenZeppelin** | `4.9.x` | Secure contract standards (ERC20/721/1155/Governor) |
+| **OpenZeppelin** | `5.0.2` | Secure contract standards (ERC20/721/1155/Governor) |
 | **Slither** | latest | Static analysis (90+ vulnerability detectors) |
 | **skills.sh** | latest | Skill package management & distribution |
 

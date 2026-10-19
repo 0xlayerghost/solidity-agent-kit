@@ -27,12 +27,12 @@ When writing or reviewing Solidity code, apply these rules:
 |-----------|----------------|
 | External ETH/token transfer | Use `ReentrancyGuard` + Checks-Effects-Interactions (CEI) pattern |
 | ERC20 token interaction | Use `SafeERC20` — call `safeTransfer` / `safeTransferFrom`, never raw `transfer` / `transferFrom` |
-| Owner-only function | Inherit `Ownable2Step` (preferred) or `Ownable` from OZ 4.9.x — `Ownable2Step` prevents accidental owner loss |
+| Owner-only function | Inherit `Ownable2Step` (preferred) or `Ownable` from OpenZeppelin 5.0.2 and pass an explicit `initialOwner` |
 | Multi-role access | Use `AccessControl` from `@openzeppelin/contracts/access/AccessControl.sol` |
 | Token approval | Use `safeIncreaseAllowance` / `safeDecreaseAllowance` from `SafeERC20` — never raw `approve` |
 | Price data needed | Use Chainlink `AggregatorV3Interface` if feed exists; otherwise TWAP with min-liquidity check — never use spot pool price directly |
 | Upgradeable contract | Prefer UUPS (`UUPSUpgradeable`) over TransparentProxy; always use `Initializable` |
-| Solidity version < 0.8.0 | Must use `SafeMath` — but strongly prefer upgrading to 0.8.20+ |
+| Compiler and arithmetic | Use `solc 0.8.24`; rely on checked arithmetic and justify every `unchecked` block |
 | Emergency scenario | Inherit `Pausable`, add `whenNotPaused` to user-facing functions; keep admin/emergency functions unpaused |
 | Whitelist / airdrop | Use `MerkleProof` for gas-efficient verification — never store full address lists on-chain |
 | Signature-based auth | Use `ECDSA` + `EIP712` — never roll custom signature verification |
@@ -46,7 +46,7 @@ When writing or reviewing Solidity code, apply these rules:
 ## Reentrancy Protection
 
 - All contracts with external calls: inherit `ReentrancyGuard`, add `nonReentrant` modifier
-  - Import: `@openzeppelin/contracts/security/ReentrancyGuard.sol` (OZ 4.9.x)
+  - Import: `@openzeppelin/contracts/utils/ReentrancyGuard.sol` (OpenZeppelin 5.0.2)
 - Always apply CEI pattern even with `ReentrancyGuard`:
   1. **Checks** — validate all conditions (`require`)
   2. **Effects** — update state variables

@@ -88,7 +88,7 @@ For any upgradeable contract (UUPS, Transparent, Beacon), use the OpenZeppelin F
 
 ```bash
 forge install OpenZeppelin/openzeppelin-foundry-upgrades
-forge install OpenZeppelin/openzeppelin-contracts-upgradeable
+forge install OpenZeppelin/openzeppelin-contracts-upgradeable@v5.0.2
 ```
 
 Add to `remappings.txt`:

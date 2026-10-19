@@ -11,8 +11,8 @@ description: "[AUTO-INVOKE] MUST be invoked BEFORE writing or modifying any Soli
 
 ## Coding Principles
 
-- **Pragma**: Use `pragma solidity ^0.8.19;` — keep consistent across all files in the project
-- **Dependencies**: OpenZeppelin Contracts 4.9.x, manage imports via `remappings.txt`
+- **Compiler**: Use `solc 0.8.24` and `pragma solidity ^0.8.24;` consistently across the project
+- **Dependencies**: Use OpenZeppelin Contracts 5.0.2 and its 5.x APIs/import paths; manage imports with the project's Foundry configuration
 - **Error Handling**: Prefer custom errors over `require` strings — saves gas and is more expressive
   - Define: `error InsufficientBalance(uint256 available, uint256 required);`
   - Use: `if (balance < amount) revert InsufficientBalance(balance, amount);`
@@ -210,7 +210,7 @@ Do not silently force `Ownable2Step`. If the project has no recorded choice, pre
 |----------|---------|-------|
 | External call / token transfer | `ReentrancyGuard` | Add `nonReentrant` modifier |
 | Emergency pause needed | `Pausable` | Add `whenNotPaused` to user-facing functions; keep admin functions unpaused |
-| ERC20 token interaction | `SafeERC20` | Use `safeTransfer` / `safeTransferFrom` / `safeApprove` instead of raw calls |
+| ERC20 token interaction | `SafeERC20` | Use `safeTransfer`, `safeTransferFrom`, and `forceApprove` or allowance delta helpers instead of raw calls |
 
 **Rule**: Any contract that transfers tokens or ETH MUST use `ReentrancyGuard` + `SafeERC20`
 
@@ -233,10 +233,10 @@ Do not silently force `Ownable2Step`. If the project has no recorded choice, pre
 |----------|---------|-------|
 | Whitelist / airdrop verification | `MerkleProof` | Gas-efficient Merkle tree verification |
 | Signature verification | `ECDSA` + `EIP712` | Off-chain sign + on-chain verify |
-| Auto-increment IDs | `Counters` | Token ID, order ID generation |
+| Auto-increment IDs | Checked `uint256` increment | `Counters` is not part of OpenZeppelin 5.0.2 |
 | Batch function calls | `Multicall` | Multiple operations in one tx |
 | Address set / uint set | `EnumerableSet` | Iterable sets with O(1) add/remove/contains |
-| Revenue sharing | `PaymentSplitter` | Split ETH/token payments by shares |
+| Revenue sharing | Purpose-built pull-payment accounting | `PaymentSplitter` is not part of OpenZeppelin 5.0.2; preserve per-recipient claim accounting |
 | Standardized yield vault | `ERC4626` | DeFi vault standard |
 
 ### Contract Upgrade
@@ -320,7 +320,7 @@ When `OpenZeppelinContracts` MCP is configured, prefer using it to generate base
 | Operation | Command |
 |-----------|---------|
 | Create new project | `forge init <project-name>` |
-| Install dependency | `forge install openzeppelin-contracts` |
+| Install dependency | `forge install OpenZeppelin/openzeppelin-contracts@v5.0.2` |
 | Build contracts | `forge build` |
 | Format code | `forge fmt` |
 | Update remappings | `forge remappings` |

@@ -179,7 +179,7 @@ Claude: "请帮我写一个 Staking 合约，要求如下：
   - 紧急提取：支持，但扣除 10% 罚金
   - 管理员：可更新奖励率，不可触碰用户质押资金
   - 安全：使用 ReentrancyGuard + SafeERC20
-  请基于 OpenZeppelin 5.x，Solidity ^0.8.20，Foundry 项目结构。"
+  请基于 OpenZeppelin 5.0.2、Solidity ^0.8.24 和 Foundry 项目结构。"
 
 # Round 4 — /clear, paste rewritten prompt, get correct result
 ```

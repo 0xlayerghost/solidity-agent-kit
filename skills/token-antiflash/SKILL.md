@@ -23,24 +23,16 @@ When this skill is triggered, **DO NOT directly implement all strategies**. Foll
 
 **Exception**: If the developer explicitly says "implement all" or "maximum protection", skip steps 2-4 and implement the Maximum combination. If the developer specifies exact strategies by number, skip to step 4 for those strategies.
 
-## Version Compatibility
+## Toolchain Baseline
 
-| OpenZeppelin Version | Hook to Override | Notes |
-|---------------------|-----------------|-------|
-| OZ 5.x (Solidity ≥0.8.20) | `_update(address from, address to, uint256 amount)` | State already updated when hook runs |
-| OZ 4.x (Solidity <0.8.20) | `_beforeTokenTransfer(address from, address to, uint256 amount)` | State NOT yet updated; reads are pre-transfer |
+Use `solc 0.8.24` with OpenZeppelin Contracts 5.0.2. Override `_update(address from, address to, uint256 amount)` for ERC20 transfer customization. State whether each check requires pre-transfer balances or post-transfer balances, and call `super._update` exactly where that ordering requires.
 
 ```solidity
-// OZ 5.x — preferred for new projects
+// OpenZeppelin Contracts 5.0.2
 function _update(address from, address to, uint256 amount) internal override {
+    // Perform checks that require pre-transfer state here.
     super._update(from, to, amount);
-    // ... defense logic here
-}
-
-// OZ 4.x — for existing projects
-function _beforeTokenTransfer(address from, address to, uint256 amount) internal override {
-    super._beforeTokenTransfer(from, to, amount);
-    // ... defense logic here (balances not yet changed)
+    // Record effects that require post-transfer state here.
 }
 ```
 
@@ -158,7 +150,7 @@ function _isRealContract(address account) internal view returns (bool) {
     return true;                               // exotic 23-byte contract → block
 }
 
-/// @dev Call at the top of _update (or _beforeTokenTransfer) to block contract interactions.
+/// @dev Call at the top of _update to block contract interactions.
 ///      Whitelisted addresses (LP pair, router, staking) bypass this check entirely.
 function _checkNotContract(address addr) internal view {
     if (_isWhitelisted[addr]) return;

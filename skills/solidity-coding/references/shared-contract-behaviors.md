@@ -40,19 +40,19 @@ Behavioral invariants:
 
 Create one `src/abstract/AssetRescue.sol`. Before generating it, use the project's selected ownership model:
 
-- For `Ownable`, import and inherit `Ownable`.
-- For `Ownable2Step`, import and inherit `Ownable2Step`.
+- For `Ownable`, import and inherit `Ownable`, then initialize it with `Ownable(initialOwner)`.
+- For `Ownable2Step`, import and inherit `Ownable2Step`; also import `Ownable` so the derived constructor can initialize it with `Ownable(initialOwner)`.
 
 Generate the selected import and base class directly. Do not leave placeholders or require the developer to edit the generated contract afterward.
 
-The following shows the `Ownable` variant; generate the same contract with `Ownable2Step` when that is the recorded project choice:
+The following shows the `Ownable` variant. For `Ownable2Step`, keep the explicit `Ownable(initialOwner)` constructor call required by OpenZeppelin 5.0.2.
 
 ```solidity
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.19;
+pragma solidity ^0.8.24;
 
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
-import {ReentrancyGuard} from "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -67,6 +67,8 @@ abstract contract AssetRescue is Ownable, ReentrancyGuard {
         address indexed recipient,
         uint256 amount
     );
+
+    constructor(address initialOwner) Ownable(initialOwner) {}
 
     /// @notice Owner withdraws assets held by this contract.
     /// @param _token Asset address; the zero address represents native currency.
