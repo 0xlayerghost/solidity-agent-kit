@@ -9,6 +9,16 @@ description: "[AUTO-INVOKE] MUST be invoked BEFORE deploying contracts or writin
 
 - **Always respond in the same language the user is using.** If the user asks in Chinese, respond in Chinese. If in English, respond in English.
 
+## Deployment Script Authoring Standards
+
+Organize each deployment script (`*.s.sol`) in this order:
+
+1. **Top: deployment instructions.** In the opening comments, state the execution environment, which configuration to load and how to load it, and the required deployment parameters. Give two complete commands: a dry run that sends no transactions, then a live deployment explicitly labeled as sending transactions.
+2. **Middle: deployment logic.** Read and validate the parameters before deploying. After deployment, print the new contract address and the initial state values the operator needs to check.
+3. **Bottom: post-deployment examples.** In the closing comments, start by recording the new address. Then show how to query the initial state, apply any required configuration, call the relevant contract functions, and verify the results, in the order the operator should perform them. If control must be transferred, give the handover its own labeled step at the point where it belongs.
+
+Make each example command copyable as written once the documented configuration is loaded. Use the project's actual paths and variable names. Put one sentence immediately above each command explaining its purpose. For every transaction, identify who signs it; for amounts, state the unit explicitly (for example, wei, ETH, or token base units).
+
 ## Pre-deployment Checklist (all must pass)
 
 | Step | Command / Action |
@@ -46,21 +56,31 @@ description: "[AUTO-INVOKE] MUST be invoked BEFORE deploying contracts or writin
   - **Foundry Keystore (recommended):** use `--account <KEYSTORE_NAME>`.
   - **Environment file:** keep `PRIVATE_KEY` in a gitignored `.env`, run `source .env`, then use `--private-key "$PRIVATE_KEY"`.
 - **Never put a literal private key in a command, script, log, conversation, or committed file.** Never read or print the developer's `.env`.
-- **Never include `--broadcast` in templates.** The user must explicitly add it when ready to deploy.
+- Omit `--broadcast` from dry runs. Show it only in a separately labeled live command. Documenting that command is not permission to run it: broadcast only after the developer chooses the signer and explicitly authorizes deployment.
 
 ## Command Templates
 
+For this deployment example, load `RPC_URL` (the target network endpoint) and `KEYSTORE_NAME` (the deployer's Foundry keystore account name) in Bash from the project root. Use the actual project variables and script target when adapting it.
+
 ```bash
-# Dry-run (simulation only, no on-chain execution)
+# Simulate deployment with the deployer's account without sending any transactions.
 forge script script/Deploy.s.sol:DeployScript \
-  --rpc-url <RPC_URL> \
+  --rpc-url "$RPC_URL" \
+  --account "$KEYSTORE_NAME" \
   --gas-limit 5000000 \
   -vvvv
+```
 
-# When the developer is ready to deploy, ask them to choose one signer:
-#   Keystore (recommended): add --account <KEYSTORE_NAME> --broadcast
-#   .env: source .env, then add --private-key "$PRIVATE_KEY" --broadcast
+```bash
+# Live deployment: the deployer's keystore account signs and sends transactions to the configured network.
+forge script script/Deploy.s.sol:DeployScript \
+  --rpc-url "$RPC_URL" \
+  --account "$KEYSTORE_NAME" \
+  --gas-limit 5000000 \
+  --broadcast
+```
 
+```bash
 # Verify existing contract separately
 forge verify-contract <ADDRESS> <CONTRACT> \
   --chain-id <CHAIN_ID> \
